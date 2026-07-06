@@ -1,0 +1,227 @@
+{
+  "task": "a blue robot carrying a yellow key is standing on the green goal in a top-down grid world",
+  "world_model": "neural categorical RSSM (GRU deterministic state + factorized categorical stochastic latent)",
+  "checkpoint": "checkpoints/rssm.pt",
+  "checkpoint_extra": {
+    "epoch": 12,
+    "val_loss": 1.9096312125523884,
+    "seed": 0
+  },
+  "scorer": "clip",
+  "scorer_name": "pretrained_clip_goal_prototypes",
+  "scorer_metadata": {
+    "kind": "goal-conditioned nearest-prototype calibration",
+    "prototype_count": 72,
+    "self_retrieval_mae": 0.0,
+    "self_retrieval_exact_fraction": 1.0
+  },
+  "clip_model": "openai/clip-vit-base-patch32",
+  "device": "cuda",
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "episodes_per_seed": 10,
+  "planner": {
+    "base": {
+      "horizon": 6,
+      "candidates": 4096,
+      "discount": 0.96,
+      "reward_weight": 1.0,
+      "vlm_weight": 2.0,
+      "terminal_weight": 0.5
+    },
+    "wm_reward": {
+      "horizon": 6,
+      "candidates": 4096,
+      "discount": 0.96,
+      "reward_weight": 1.0,
+      "vlm_weight": 0.0,
+      "terminal_weight": 0.5
+    },
+    "wm_vlm": {
+      "horizon": 6,
+      "candidates": 4096,
+      "discount": 0.96,
+      "reward_weight": 0.0,
+      "vlm_weight": 2.0,
+      "terminal_weight": 0.5
+    }
+  },
+  "vlm_probe": [
+    {
+      "description": "far from key",
+      "state": [
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "score": 0.0
+    },
+    {
+      "description": "at key",
+      "state": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "score": 0.5
+    },
+    {
+      "description": "key collected",
+      "state": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "score": 0.550000011920929
+    },
+    {
+      "description": "with key near goal",
+      "state": [
+        3,
+        2,
+        1,
+        1,
+        0
+      ],
+      "score": 0.887499988079071
+    },
+    {
+      "description": "goal reached",
+      "state": [
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "score": 1.0
+    }
+  ],
+  "per_seed": [
+    {
+      "policy": "random",
+      "seed": 7,
+      "episodes": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "avg_return": 0.08,
+      "avg_steps": 25.0
+    },
+    {
+      "policy": "random",
+      "seed": 17,
+      "episodes": 10,
+      "successes": 1,
+      "success_rate": 0.1,
+      "avg_return": 0.2,
+      "avg_steps": 24.4
+    },
+    {
+      "policy": "random",
+      "seed": 27,
+      "episodes": 10,
+      "successes": 1,
+      "success_rate": 0.1,
+      "avg_return": 0.15999999999999998,
+      "avg_steps": 24.9
+    },
+    {
+      "policy": "wm_reward",
+      "seed": 7,
+      "episodes": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "avg_return": 0.1,
+      "avg_steps": 25.0
+    },
+    {
+      "policy": "wm_reward",
+      "seed": 17,
+      "episodes": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "avg_return": 0.14,
+      "avg_steps": 25.0
+    },
+    {
+      "policy": "wm_reward",
+      "seed": 27,
+      "episodes": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "avg_return": 0.1,
+      "avg_steps": 25.0
+    },
+    {
+      "policy": "wm_vlm",
+      "seed": 7,
+      "episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "avg_return": 1.1999999999999997,
+      "avg_steps": 6.8
+    },
+    {
+      "policy": "wm_vlm",
+      "seed": 17,
+      "episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "avg_return": 1.1999999999999997,
+      "avg_steps": 7.0
+    },
+    {
+      "policy": "wm_vlm",
+      "seed": 27,
+      "episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "avg_return": 1.1999999999999997,
+      "avg_steps": 7.0
+    }
+  ],
+  "aggregate": [
+    {
+      "policy": "random",
+      "seeds": 3,
+      "episodes_per_seed": 10,
+      "success_rate_mean": 0.06666666666666667,
+      "success_rate_std": 0.04714045207910317,
+      "avg_return_mean": 0.14666666666666667,
+      "avg_return_std": 0.049888765156985884,
+      "avg_steps_mean": 24.766666666666666,
+      "avg_steps_std": 0.26246692913372743
+    },
+    {
+      "policy": "wm_reward",
+      "seeds": 3,
+      "episodes_per_seed": 10,
+      "success_rate_mean": 0.0,
+      "success_rate_std": 0.0,
+      "avg_return_mean": 0.11333333333333334,
+      "avg_return_std": 0.01885618083164127,
+      "avg_steps_mean": 25.0,
+      "avg_steps_std": 0.0
+    },
+    {
+      "policy": "wm_vlm",
+      "seeds": 3,
+      "episodes_per_seed": 10,
+      "success_rate_mean": 1.0,
+      "success_rate_std": 0.0,
+      "avg_return_mean": 1.1999999999999997,
+      "avg_return_std": 0.0,
+      "avg_steps_mean": 6.933333333333334,
+      "avg_steps_std": 0.09428090415820642
+    }
+  ]
+}

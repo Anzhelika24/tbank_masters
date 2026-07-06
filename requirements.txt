@@ -1,0 +1,7 @@
+numpy>=1.24,<3
+Pillow>=10.0
+matplotlib>=3.7
+torch>=2.1
+transformers>=4.41,<5
+safetensors>=0.4
+reportlab>=4.0
